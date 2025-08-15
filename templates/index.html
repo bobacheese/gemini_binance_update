@@ -1,0 +1,93 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Binance Signal Prompt Generator</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.2/dist/chart.umd.min.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/chartjs-adapter-date-fns/dist/chartjs-adapter-date-fns.bundle.min.js"></script>
+</head>
+<body>
+    <div class="mobile-container">
+        <header class="main-header">
+            <h1>Signal Prompt <strong>Generator</strong></h1>
+            <p>Didukung oleh boba-cheese AI</p>
+        </header>
+
+        <main>
+            <!-- Bagian API Key -->
+            <div class="card api-key-card">
+                <div class="card-header">
+                    <h2>Konfigurasi Awal</h2>
+                </div>
+                <div class="card-content">
+                    <label for="gemini-api-key">Gemini API Key</label>
+                    <div class="input-group">
+                        <input type="password" id="gemini-api-key" placeholder="Masukkan API Key Gemini Anda">
+                        <button id="check-api-key-btn">Cek</button>
+                    </div>
+                    <p id="api-key-status" class="status-text"></p>
+                </div>
+            </div>
+
+            <!-- Bagian Kontrol Utama -->
+            <div class="card control-card">
+                <div class="card-header">
+                    <h2>Mulai Analisis</h2>
+                </div>
+                <div class="card-content">
+                    <p>Klik tombol di bawah untuk memulai pencarian sinyal di seluruh pasar futures Binance.</p>
+                    <button id="analyze-btn" class="cta-button">
+                        <span class="button-text">🚀 Analisa Pasar</span>
+                    </button>
+                </div>
+            </div>
+
+            <!-- Bagian Status & Loading -->
+            <div id="status-section" class="hidden">
+                <div class="loader"></div>
+                <p id="status-message">Menganalisa ribuan candle di ratusan pair... Mohon tunggu sebentar, ini bisa memakan waktu beberapa menit.</p>
+            </div>
+
+            <!-- Bagian Hasil Sinyal (Top 10) -->
+            <div id="signal-results-section" class="hidden">
+                <h2>🔥 Top 10 Sinyal Terkuat</h2>
+                <div id="signal-cards-container">
+                    <!-- Kartu sinyal akan dimasukkan di sini oleh JavaScript -->
+                </div>
+            </div>
+
+            <!-- Bagian Analisis Detail AI -->
+            <div id="ai-analysis-section" class="hidden">
+                <div class="card-header">
+                    <h2 id="ai-pair-title">Analisis Detail AI</h2>
+                    <button id="back-to-signals-btn" class="back-button">← Kembali</button>
+                </div>
+
+                <div class="card chart-card">
+                    <h3>Grafik Harga (15m)</h3>
+                    <canvas id="price-chart"></canvas>
+                </div>
+
+                <div class="card ai-response-card">
+                    <h3>🤖 Hasil Analisis Gemini AI</h3>
+                    <div id="ai-response-content">
+                        <!-- Respon dari AI akan ditampilkan di sini -->
+                    </div>
+                </div>
+
+                <div class="final-actions">
+                     <button id="repeat-analysis-btn" class="cta-button secondary">Ulangi Analisa Awal</button>
+                </div>
+            </div>
+
+        </main>
+    </div>
+
+    <script src="{{ url_for('static', filename='js/main.js') }}"></script>
+</body>
+</html>
