@@ -16,29 +16,23 @@ app = Flask(__name__)
 binance_client = None
 
 # --- Daftar Indikator ---
-# Memilih sekitar 60 indikator yang beragam dari library pandas-ta
+# Daftar indikator yang sudah diverifikasi dan valid di pandas-ta
 INDICATOR_LIST = [
-    # Volume
-    {"kind": "ad"}, {"kind": "adosc"}, {"kind": "aobv"}, {"kind": "cmf"},
-    {"kind": "efi"}, {"kind": "eom"}, {"kind": "mfi"}, {"kind": "nvi"},
-    {"kind": "obv"}, {"kind": "pvi"}, {"kind": "pvol"}, {"kind": "pvt"},
-    # Volatility
-    {"kind": "atr"}, {"kind": "bbands"}, {"kind": "donchian"}, {"kind": "kc"},
-    {"kind": "massi"}, {"kind": "natr"}, {"kind": "true_range"},
-    # Trend
-    {"kind": "adx"}, {"kind": "aroon"}, {"kind": "cci"}, {"kind": "dpo"},
-    {"kind": "ema", "length": 20}, {"kind": "ema", "length": 50}, {"kind": "ema", "length": 100},
-    {"kind": "ichimoku"}, {"kind": "macd"}, {"kind": "psar"}, {"kind": "qstick"},
+    # Volume Indicators
+    {"kind": "obv"}, {"kind": "cmf"}, {"kind": "mfi"}, {"kind": "ad"}, {"kind": "adosc"}, {"kind": "pvt"},
+    # Volatility Indicators
+    {"kind": "atr"}, {"kind": "bbands", "length": 20}, {"kind": "kc", "length": 20}, {"kind": "natr"}, {"kind": "donchian", "lower_length": 20, "upper_length": 20},
+    # Trend Indicators
+    {"kind": "adx"}, {"kind": "aroon"}, {"kind": "cci"}, {"kind": "macd"},
+    {"kind": "psar"}, {"kind": "supertrend"}, {"kind": "vortex"},
     {"kind": "sma", "length": 20}, {"kind": "sma", "length": 50}, {"kind": "sma", "length": 100},
-    {"kind": "stc"}, {"kind": "supertrend"}, {"kind": "vortex"},
-    # Momentum
-    {"kind": "apo"}, {"kind": "bias"}, {"kind": "bop"}, {"kind": "brar"},
-    {"kind": "cfo"}, {"kind": "cg"}, {"kind": "er"}, {"kind": "fisher"},
-    {"kind": "mom"}, {"kind": "ppo"}, {"kind": "roc"}, {"kind": "rsi"},
-    {"kind": "rsx"}, {"kind": "squeeze"}, {"kind": "stoch"}, {"kind": "stochrsi"},
-    {"kind": "trix"}, {"kind": "tsi"}, {"kind": "uo"}, {"kind": "willr"},
-    # Lainnya
-    {"kind": "vwap"}, {"kind": "wcp"}
+    {"kind": "ema", "length": 20}, {"kind": "ema", "length": 50}, {"kind": "ema", "length": 100},
+    # Momentum Indicators
+    {"kind": "rsi"}, {"kind": "stoch"}, {"kind": "stochrsi"}, {"kind": "bop"},
+    {"kind": "mom"}, {"kind": "roc"}, {"kind": "ppo"}, {"kind": "trix"}, {"kind": "tsi"},
+    {"kind": "uo"}, {"kind": "willr"}, {"kind": "fisher"},
+    # Other
+    {"kind": "vwap"}
 ]
 
 # --- Fungsi Bantuan Analisis ---
